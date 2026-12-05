@@ -187,7 +187,7 @@ class ControlServer(
         }
         val stand = app.einstellungen()
             ?: return seite(503, Einrichtung.hinweis("Die App antwortet gerade nicht. Bitte gleich noch einmal versuchen."))
-        return seite(200, Einrichtung.seite(stand, anfrage.parameter["m"], anfrage.parameter["f"]))
+        return seite(200, Einrichtung.seite(stand, anfrage.parameter["m"], anfrage.parameter["f"], kopf["host"]?.trim()))
     }
 
     private fun json(code: Int, text: String) = Antwort(code, "application/json; charset=utf-8", text)

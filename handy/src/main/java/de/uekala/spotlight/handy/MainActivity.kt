@@ -104,12 +104,31 @@ class MainActivity : Activity() {
         verbindung = Verbindung(prefs)
         setContentView(aufbauen())
         verknuepfungenSetzen(emptyList())
-        if (!prefs.eingerichtet) {
+        if (linkUebernehmen(intent)) {
+            // Schon verbunden, kein Suchen nötig.
+        } else if (!prefs.eingerichtet) {
             // Erster Start: gleich die Einrichtung zeigen und den Stick im WLAN suchen.
             zustand.text = "Noch nicht eingerichtet. Ich suche den Stick im WLAN …"
             reiterZeigen(REITER.size - 1)
             suchen(zuHauseFeld, unterwegsFeld, tokenFeld)
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        linkUebernehmen(intent)
+    }
+
+    /** „Handy-App verbinden“ auf der Einrichtungsseite des Sticks: Adresse und Token übernehmen. */
+    private fun linkUebernehmen(intent: Intent?): Boolean {
+        val (adresse, token) = HandyLogik.verbindenLink(intent?.dataString) ?: return false
+        zuHauseFeld.setText(adresse)
+        tokenFeld.setText(token)
+        speichern(zuHauseFeld, unterwegsFeld, tokenFeld)
+        kurz("Mit Spotlight unter $adresse verbunden.")
+        reiterZeigen(0)
+        return true
     }
 
     override fun onResume() {

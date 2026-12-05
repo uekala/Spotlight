@@ -172,11 +172,14 @@ class MainActivity : Activity() {
             text = "Nach dem Einschalten automatisch starten"; isChecked = prefs.autostart
         }.also { liste.addView(it) }
         knopf("Speichern") { speichernMitRueckmeldung(); layoutGeaendert() }
+        knopf("Einrichtungs-Assistent noch einmal") { startActivity(Intent(this, AssistentActivity::class.java)) }
 
         setContentView(ScrollView(this).apply { addView(liste) })
         beschriften()
         // Dienst gleich starten: Die Steuerung aus Home Assistant geht dann schon nach dem ersten Öffnen.
         if (!OverlayService.laeuft) OverlayService.senden(this, OverlayService.ACTION_START)
+        // Neue Installation: erst der Assistent; zurück landet man hier in den Einstellungen.
+        if (prefs.assistentNoetig && savedInstanceState == null) startActivity(Intent(this, AssistentActivity::class.java))
     }
 
     override fun onResume() {
@@ -260,12 +263,6 @@ class MainActivity : Activity() {
         qr.setImageBitmap(try { qrBild(inhalt, 400) } catch (e: Exception) { null })
     }
 
-    private fun qrBild(text: String, groesse: Int): Bitmap {
-        val m = QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, groesse, groesse, mapOf(EncodeHintType.MARGIN to 2))
-        val punkte = IntArray(groesse * groesse) { i -> if (m[i % groesse, i / groesse]) Color.BLACK else Color.WHITE }
-        return Bitmap.createBitmap(punkte, groesse, groesse, Bitmap.Config.RGB_565)
-    }
-
     private fun berechtigungAnfragen() {
         try {
             startActivity(
@@ -277,16 +274,23 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun ip(): String = try {
-        NetworkInterface.getNetworkInterfaces().toList()
-            .filter { it.isUp && !it.isLoopback && !it.name.startsWith("tun") }
-            .flatMap { it.inetAddresses.toList() }
-            .firstOrNull { it is Inet4Address }?.hostAddress ?: KEINE_IP
-    } catch (e: Exception) { KEINE_IP }
-
     companion object {
         /** Deckkraftstufen, absteigend. */
         val DECKKRAFT = listOf(100, 95, 85, 70, 50)
-        private const val KEINE_IP = "IP-des-Sticks"
+        const val KEINE_IP = "IP-des-Sticks"
+
+        /** Erste IPv4-Adresse des Sticks im Netz (ohne VPN). */
+        fun ip(): String = try {
+            NetworkInterface.getNetworkInterfaces().toList()
+                .filter { it.isUp && !it.isLoopback && !it.name.startsWith("tun") }
+                .flatMap { it.inetAddresses.toList() }
+                .firstOrNull { it is Inet4Address }?.hostAddress ?: KEINE_IP
+        } catch (e: Exception) { KEINE_IP }
+
+        fun qrBild(text: String, groesse: Int): Bitmap {
+            val m = QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, groesse, groesse, mapOf(EncodeHintType.MARGIN to 2))
+            val punkte = IntArray(groesse * groesse) { i -> if (m[i % groesse, i / groesse]) Color.BLACK else Color.WHITE }
+            return Bitmap.createBitmap(punkte, groesse, groesse, Bitmap.Config.RGB_565)
+        }
     }
 }

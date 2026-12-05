@@ -73,6 +73,11 @@
             android:name=".LoginActivity"
             android:exported="false" />
 
+        <!-- Einrichtungs-Assistent beim ersten Start -->
+        <activity
+            android:name=".AssistentActivity"
+            android:exported="false" />
+
         <!-- Ambilight: fragt unsichtbar nach der Erlaubnis, das Bild mitzulesen -->
         <activity
             android:name=".AmbilightActivity"

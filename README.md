@@ -105,9 +105,13 @@ oder Wandpanel und mit denselben Befehlen – siehe [Spotlight im Browser](brows
    Bei Android TV 11 und neuer mit **WLAN-Debugging** steht dort statt `5555` ein wechselnder Port; dann
    jeden Befehl mit `adb -s IP:PORT …` schicken. Die letzte Zeile vor dem Start verhindert, dass der Fernseher
    mitten im Film „Schalten Sie Ihr Gerät aus“ meldet.
-3. Am Handy `http://IP-DES-STICKS:8765/` öffnen und Quellen eintragen – oder `spotlight-handy-X.Y.Z.apk` aufs Handy laden.
-4. Unter **Einrichten** ein GitHub-Token für Updates eintragen (nur solange das Repo privat ist, siehe [Updates](#updates)).
-   Ab dann braucht es für neue Versionen keinen PC und kein `adb` mehr.
+3. Beim ersten Start führt ein **Einrichtungs-Assistent** durch vier kurze Schritte, alles mit der Fernbedienung:
+   Overlay-Erlaubnis, Quellen (Vorlagen für YouTube, Home Assistant, Jellyfin oder eine eigene Seite),
+   welche Funktionen du willst, und ein Token, das die Steuerung im Heimnetz schützt. Am Ende zeigt er einen
+   QR-Code: Mit dem Handy scannen, schon ist die Einrichtungsseite offen und das Token eingetragen. Dort verbindet
+   **Handy-App mit diesem Stick verbinden** die Handy-App mit einem Tipp. Später startet der Assistent über
+   „Einrichtungs-Assistent noch einmal“ in den Einstellungen; wer Spotlight schon nutzte, sieht ihn nicht von selbst.
+4. Ab dann braucht es für neue Versionen keinen PC und kein `adb` mehr (siehe [Updates](#updates)).
 
 ## APK bauen und Releases
 
@@ -252,6 +256,8 @@ alle paar Sekunden, die gerade aktiven Knöpfe sind blau.
   die Tailscale-Adresse des Sticks (`100.…`, steht in der Tailscale-App) eintragen. Die App nimmt
   von selbst die Adresse, die antwortet, und merkt sich die zuletzt erreichte.
 - Ist auf dem Stick ein Token gesetzt, gehört es ebenfalls unter „Verbindung“.
+- **Schneller verbinden**: Auf der Einrichtungsseite des Sticks (am Handy geöffnet, etwa per QR-Code vom
+  Fernseher) auf **Handy-App mit diesem Stick verbinden** tippen. Die App übernimmt Adresse und Token selbst.
 - **Updates**: „Nach Updates suchen“ fragt über den Stick bei GitHub nach (dafür braucht der Stick
   sein GitHub-Token, siehe [Updates](#updates)) und zeigt, was neu ist. Neue Stick-Version: „Stick auf X
   aktualisieren“. Neue Handy-App: „Handy-App X laden“. Der Stick holt sie von GitHub, das Handy
