@@ -8,8 +8,9 @@ class Prefs(context: Context) {
     private val p = context.getSharedPreferences("bildfenster", Context.MODE_PRIVATE)
 
     init {
+        val vorher = p.all
         // Einmalig beim ersten Start mit Funktionsschaltern; bei einer bestehenden Installation bleibt alles, wie es war.
-        val neu = Funktionen.umstellen(p.all)
+        val neu = Funktionen.umstellen(vorher)
         if (neu.isNotEmpty()) {
             val e = p.edit()
             for ((k, v) in neu) when (v) {
@@ -18,6 +19,9 @@ class Prefs(context: Context) {
             }
             e.commit()
         }
+        // Einmalig festhalten, ob der Assistent kommen soll: Wer schon etwas eingestellt hat, bekommt ihn nie
+        // von selbst. Gemessen am Stand vor der Umstellung, denn die schreibt auch bei neuen Installationen Werte.
+        if (!vorher.containsKey(Assistent.FERTIG)) p.edit().putBoolean(Assistent.FERTIG, !Assistent.noetig(vorher)).commit()
     }
 
     /** Ob eine der [Funktionen] eingeschaltet ist. */
@@ -27,6 +31,11 @@ class Prefs(context: Context) {
     fun setzen(funktion: String, an: Boolean) {
         p.edit().putBoolean(Funktionen.schluessel(funktion), an).commit()
     }
+
+    /** Neue Installation, Einrichtungs-Assistent noch nicht durch. */
+    var assistentNoetig: Boolean
+        get() = !p.getBoolean(Assistent.FERTIG, false)
+        set(v) { p.edit().putBoolean(Assistent.FERTIG, !v).commit() }
 
     /** Eine Quelle pro Zeile: "Name = URL" */
     var quellenText: String

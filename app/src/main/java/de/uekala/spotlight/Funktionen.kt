@@ -63,7 +63,8 @@ object Funktionen {
      */
     fun umstellen(vorhanden: Map<String, *>): Map<String, Any> {
         if (vorhanden.containsKey(UMGESTELLT)) return emptyMap()
-        val bestehend = vorhanden.isNotEmpty()
+        // Der Merker des Assistenten allein heißt noch nicht, dass jemand etwas eingestellt hat.
+        val bestehend = vorhanden.keys.any { it != Assistent.FERTIG }
         val neu = linkedMapOf<String, Any>(UMGESTELLT to true)
         for (f in ALLE) neu[schluessel(f.name)] = bestehend || f.beiNeuen
         if (bestehend) {

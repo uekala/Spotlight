@@ -1,5 +1,6 @@
 package de.uekala.spotlight.handy
 
+import java.net.URLDecoder
 import java.net.URLEncoder
 
 /** Was die App auf dem Stick über /status meldet – nur das, was die Fernbedienung braucht. */
@@ -108,6 +109,21 @@ object HandyLogik {
      * „http://192.168.178.50:8765/einrichtung“ die Grundadresse „http://192.168.178.50:8765“.
      * Leer oder unbrauchbar: null.
      */
+    /**
+     * Link „spotlight://verbinden?adresse=192.168.178.50:8765&token=…“ von der Einrichtungsseite des Sticks
+     * → Adresse (wie im Feld „Im WLAN“) und Token. null, wenn der Link nicht passt.
+     */
+    fun verbindenLink(link: String?): Pair<String, String>? {
+        val text = link?.trim() ?: return null
+        if (!text.startsWith("spotlight://verbinden")) return null
+        val werte = text.substringAfter('?', "").split('&').filter { '=' in it }.associate {
+            it.substringBefore('=') to try { URLDecoder.decode(it.substringAfter('='), "UTF-8") } catch (e: Exception) { "" }
+        }
+        val adresse = werte["adresse"]?.trim().orEmpty()
+        if (grundadresse(adresse) == null) return null
+        return adresse to werte["token"].orEmpty().trim()
+    }
+
     fun grundadresse(eingabe: String?): String? {
         var text = eingabe?.trim()?.lowercase().orEmpty()
         if (text.isEmpty() || text.any { it.isWhitespace() }) return null

@@ -223,4 +223,15 @@ class HandyLogikTest {
         assertNull(HandyLogik.verknuepfung("mode:"))
         assertNull(HandyLogik.verknuepfung(null))
     }
+
+    @Test
+    fun `verbinden-link von der einrichtungsseite`() {
+        assertEquals("192.168.178.50:8765" to "abcd-efgh", HandyLogik.verbindenLink("spotlight://verbinden?adresse=192.168.178.50%3A8765&token=abcd-efgh"))
+        assertEquals("10.0.0.2:8765" to "", HandyLogik.verbindenLink("spotlight://verbinden?adresse=10.0.0.2:8765"))
+        assertEquals("a b&c", HandyLogik.verbindenLink("spotlight://verbinden?adresse=10.0.0.2&token=a%20b%26c")?.second)
+        assertNull(HandyLogik.verbindenLink("spotlight://verbinden"))
+        assertNull(HandyLogik.verbindenLink("spotlight://verbinden?adresse=https%3A%2F%2Fx"))
+        assertNull(HandyLogik.verbindenLink("https://example.com/?adresse=10.0.0.2"))
+        assertNull(HandyLogik.verbindenLink(null))
+    }
 }

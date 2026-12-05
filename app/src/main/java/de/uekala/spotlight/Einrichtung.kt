@@ -98,6 +98,9 @@ object Einrichtung {
     private const val LOGO = """<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fa3"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#36d1ff"/></linearGradient><linearGradient id="lh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1640"/><stop offset="1" stop-color="#07060f"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lh)"/><rect x="9" y="15" width="46" height="34" rx="6" fill="#0d0b1e" stroke="url(#lg)" stroke-width="4"/><rect x="29" y="30" width="22" height="15" rx="3" fill="url(#lg)"/></svg>"""
     private val FAVICON = "data:image/svg+xml," + LOGO.replace("#", "%23").replace("<", "%3C").replace(">", "%3E").replace("\"", "'")
 
+    /** Wo es die Handy-App gibt. */
+    const val HANDY_APP = "https://github.com/uekala/Spotlight/releases/latest"
+
     fun adresse(token: String, meldung: String? = null, fehler: String? = null): String {
         val teile = mutableListOf<String>()
         if (token.isNotEmpty()) teile += "token=" + kodiert(token)
@@ -108,7 +111,8 @@ object Einrichtung {
 
     private fun kodiert(text: String) = URLEncoder.encode(text, "UTF-8")
 
-    fun seite(e: Einstellungen, meldung: String? = null, fehler: String? = null): String {
+    /** [stick]: Adresse, unter der die Seite aufgerufen wurde (Host-Kopfzeile), für den Handy-App-Link. */
+    fun seite(e: Einstellungen, meldung: String? = null, fehler: String? = null, stick: String? = null): String {
         val h = Logik::html
         val geheim = """<input type="hidden" name="token" value="${h(e.token)}">"""
 
@@ -196,6 +200,7 @@ ${if (e.update.tokenGesetzt) "<label class=\"haken\"><input type=\"checkbox\" na
 ${if (meldung != null) """<p class="ok" role="status">${h(meldung)}</p>""" else ""}
 ${if (fehler != null) """<p class="fehler" role="alert">${h(fehler)}</p>""" else ""}
 <p>Das Fenster ist gerade $modusText${if (aktuell != null) ", Quelle: <b>${h(aktuell.name)}</b>" else ""}.</p>
+${if (stick == null) "" else """<p class="klein"><a href="${h(Assistent.handyLink(stick, e.token))}">Handy-App mit diesem Stick verbinden</a> – öffnet die Spotlight-Handy-App, Adresse${if (e.token.isNotEmpty()) " und Token" else ""} sind dann schon eingetragen. Noch keine Handy-App? <a href="$HANDY_APP">spotlight-handy-….apk bei GitHub</a>.</p>"""}
 
 <h2>Bedienen</h2>
 <div class="reihe">$modi${knopf("Neu laden", "reload")}</div>

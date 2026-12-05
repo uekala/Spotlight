@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.28.0
+
+- **Einrichtungs-Assistent**: Neue Installationen werden beim ersten Start in vier Schritten durch die Einrichtung geführt – Overlay-Erlaubnis, Quellen aus Vorlagen (YouTube, Home Assistant, Jellyfin, eigene Seite), Funktionen und ein Token für die Steuerung (wird auf Wunsch erzeugt, gut abtippbar). Am Ende ein QR-Code zur Einrichtungsseite am Handy. Wer Spotlight schon nutzt, sieht ihn nicht von selbst; in den Einstellungen startet er über „Einrichtungs-Assistent noch einmal“
+- Einrichtungsseite: **Handy-App mit diesem Stick verbinden** öffnet die Handy-App und trägt Adresse und Token ein (Link `spotlight://verbinden`)
+- Handy-App: übernimmt diesen Link
+
 ## 1.27.1
 
 - Spotlight ist jetzt öffentlich: neues Repo mit frischem Verlauf, Lizenz GPL-3.0. Updates kommen wie bisher von selbst
