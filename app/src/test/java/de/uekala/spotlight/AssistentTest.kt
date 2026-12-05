@@ -60,4 +60,11 @@ class AssistentTest {
         assertFalse(Einrichtung.seite(e).contains("spotlight://"))
         assertTrue(Einrichtung.seite(e, stick = "192.168.178.50:8765").contains("spotlight://verbinden?adresse=192.168.178.50%3A8765&amp;token=t%261"))
     }
+
+    @Test
+    fun `merker des assistenten macht keine bestehende installation`() {
+        val neu = Funktionen.umstellen(mapOf(Assistent.FERTIG to false))
+        assertEquals(false, neu[Funktionen.schluessel(Funktionen.AMBILIGHT)])
+        assertFalse(neu.containsKey("quellen"))
+    }
 }
