@@ -1,0 +1,14 @@
+# Spotlight im Browser starten:  docker compose up -d
+# Danach http://<Adresse-des-Servers>:8765/ öffnen.
+services:
+  spotlight:
+    image: ghcr.io/uekala/spotlight-browser:latest
+    # Ohne Zugang zum Abbild selbst bauen: die Zeile „image“ entfernen und „build: .“ eintragen.
+    container_name: spotlight
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./daten:/data
+    # environment:
+    #   SPOTLIGHT_TOKEN: "ein-langes-token"   # gilt nur beim allerersten Start; danach zählt die Einrichtungsseite

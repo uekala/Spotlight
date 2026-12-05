@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Spotlight</string>
+    <string name="teilen_label">An Spotlight senden</string>
+    <string name="kachel_label">Bild im Bild</string>
+</resources>

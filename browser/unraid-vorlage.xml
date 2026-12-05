@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>spotlight-browser</Name>
+  <Repository>ghcr.io/uekala/spotlight-browser:latest</Repository>
+  <Registry>https://ghcr.io/uekala/spotlight-browser</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/uekala/Spotlight</Support>
+  <Project>https://github.com/uekala/Spotlight</Project>
+  <Overview>Spotlight im Browser: Bild-in-Bild als Webseite. Ein großes Bild, darüber ein kleines Fenster mit Dashboard, Kamera oder Video – gesteuert über HTTP, zum Beispiel aus Home Assistant.</Overview>
+  <Category>HomeAutomation: MediaApp:Other</Category>
+  <WebUI>http://[IP]:[PORT:8765]/</WebUI>
+  <ExtraParams>--restart unless-stopped</ExtraParams>
+  <Config Name="Port" Target="8765" Default="8766" Mode="tcp" Description="Einrichtung, Anzeige und Steuerung. Außen 8766, weil 8765 oft schon belegt ist." Type="Port" Display="always" Required="true" Mask="false">8766</Config>
+  <Config Name="Daten" Target="/data" Default="/mnt/user/appdata/spotlight-browser" Mode="rw" Description="Einstellungen (spotlight.json)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/spotlight-browser</Config>
+  <Config Name="Token für den ersten Start" Target="SPOTLIGHT_TOKEN" Default="" Mode="" Description="Optional. Gilt nur beim allerersten Start; danach zählt, was auf der Einrichtungsseite steht." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="Nutzer, dem der Datenordner gehört" Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Gruppe, der der Datenordner gehört" Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+</Container>

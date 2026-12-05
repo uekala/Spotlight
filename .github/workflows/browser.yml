@@ -1,0 +1,38 @@
+name: Browser-Fassung
+
+# Tests der Browser-Fassung (browser/), Abbild bauen und den Container einmal wirklich starten
+# und über HTTP steuern. Veröffentlicht wird das Abbild beim Release im Workflow „APK bauen“.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'browser/**'
+      - '.github/workflows/browser.yml'
+  pull_request:
+    paths:
+      - 'browser/**'
+      - '.github/workflows/browser.yml'
+      - 'gradle.properties'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Tests
+        working-directory: browser
+        run: python3 -m unittest discover -s tests -t . -v
+
+      - name: Abbild bauen
+        run: |
+          VERSION="$(sed -n 's/^appVersion=//p' gradle.properties | tr -d '\r')"
+          docker build --build-arg VERSION="$VERSION" -t spotlight-browser:probe browser
+
+      - name: Container starten und steuern
+        run: bash browser/probelauf.sh spotlight-browser:probe

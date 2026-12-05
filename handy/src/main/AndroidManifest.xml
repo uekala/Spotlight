@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Für „Im WLAN suchen“: die eigene Adresse im WLAN herausfinden -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="true"
+        android:theme="@android:style/Theme.DeviceDefault">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- „Teilen“ aus YouTube, Browser & Co.: Link direkt ins Fenster -->
+        <activity
+            android:name=".TeilenActivity"
+            android:label="@string/teilen_label"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- Ziel der App-Verknüpfungen (lange aufs App-Symbol drücken) -->
+        <activity
+            android:name=".VerknuepfungActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- Alter Name (bis 1.25), damit angeheftete Verknüpfungen weiter gehen -->
+        <activity-alias
+            android:name="de.uekala.bildfenster.handy.VerknuepfungActivity"
+            android:targetActivity=".VerknuepfungActivity"
+            android:exported="true" />
+
+        <!-- Schnellkachel „Bild im Bild“ -->
+        <service
+            android:name=".KachelService"
+            android:exported="true"
+            android:icon="@drawable/kachel"
+            android:label="@string/kachel_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

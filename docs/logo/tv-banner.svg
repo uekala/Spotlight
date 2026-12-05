@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><defs><linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fa3"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#36d1ff"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1640"/><stop offset="1" stop-color="#07060f"/></linearGradient><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<rect width="320" height="180" fill="url(#bg)"/>
+<g transform="translate(-4 0)">
+<rect x="34" y="62" width="82" height="56" rx="9" fill="url(#glow)" filter="url(#b)" opacity=".95"/>
+<rect x="34" y="62" width="82" height="56" rx="9" fill="#0d0b1e" stroke="url(#glow)" stroke-width="3"/>
+<rect x="72.5" y="87.5" width="36" height="24" rx="4.5" fill="url(#glow)"/>
+<path d="M84 93.5 l10.5 5.5 -10.5 5.5z" fill="#0d0b1e"/></g>
+<text x="134" y="101" font-family="Inter Display" font-weight="700" font-size="38" fill="#fff" letter-spacing="-.5">Spotlight</text>
+</svg>

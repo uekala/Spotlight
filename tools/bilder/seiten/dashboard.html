@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beispiel: Dashboard</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: #111827; color: #f3f4f6; font-family: Roboto, sans-serif; display: flex; flex-direction: column; box-sizing: border-box; padding: 4vh 3vw; gap: 3vh; }
+  header { display: flex; justify-content: space-between; align-items: baseline; font-size: 8vh; font-weight: 700; }
+  header span { font-weight: 400; color: #9ca3af; font-size: 7vh; }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3vh 2.5vw; }
+  section { background: #1f2937; border-radius: 3vh; padding: 3vh 3vw; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+  small { color: #9ca3af; font-size: 6.2vh; }
+  strong { font-size: 11vh; }
+  .gut { color: #4ade80; }
+  i { display: block; height: 2.4vh; border-radius: 2vh; background: #374151; overflow: hidden; }
+  i b { display: block; height: 100%; background: #4ade80; }
+</style>
+<header>Zuhause <span>19:42</span></header>
+<main>
+  <section><small>Wohnzimmer</small><strong>21,5 °C</strong></section>
+  <section><small>Haustür</small><strong class="gut">geschlossen</strong></section>
+  <section><small>3D-Drucker</small><strong>62 %</strong><i><b style="width:62%"></b></i></section>
+  <section><small>Auto lädt</small><strong>78 %</strong><i><b style="width:78%"></b></i></section>
+</main>
+</html>

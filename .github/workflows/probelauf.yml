@@ -1,0 +1,67 @@
+name: Probelauf im Emulator
+
+# Installiert die Testversion in einem Android-Emulator, steuert sie über HTTP wie Home Assistant
+# und prüft am Bildschirmfoto, dass das Fenster an der richtigen Stelle erscheint und wieder
+# verschwindet (tools/probelauf.sh). Die Bilder hängen als Artefakt am Lauf.
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'tools/probelauf*'
+      - '.github/workflows/probelauf.yml'
+      - '*.kts'
+      - 'gradle/**'
+      - 'gradle.properties'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: probelauf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  probelauf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Testversion bauen
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: KVM für den Emulator freischalten
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Probelauf
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          # Ohne Google-Dienste: Deren Absturz im Emulator (ANR in gms.persistent) riss die App
+          # mit (Schriften-Anbieter des Browser-Bausteins). Die App selbst braucht sie nicht.
+          target: default
+          arch: x86_64
+          profile: tv_1080p
+          cores: 3
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash tools/probelauf.sh app/build/outputs/apk/debug/app-debug.apk probelauf
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: probelauf-bilder
+          path: probelauf/
+          if-no-files-found: ignore

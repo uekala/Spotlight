@@ -1,0 +1,10 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+# Signaturschlüssel nie ins Repository
+*.jks
+*.keystore
+__pycache__/
+browser/daten/

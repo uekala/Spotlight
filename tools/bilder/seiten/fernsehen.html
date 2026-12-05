@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kulisse: Fernsehbild</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b1622; overflow: hidden; font-family: Roboto, sans-serif; }
+  svg { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  .bauchbinde { position: fixed; left: 5vw; bottom: 9vh; color: #fff; }
+  .bauchbinde b { display: inline-block; background: #e9b44c; color: #1b1b1b; font-size: 2.1vh; letter-spacing: .12em; padding: .5vh 1.2vw; }
+  .bauchbinde div { background: rgba(8, 16, 26, .82); font-size: 4vh; padding: 1.1vh 1.6vw 1.3vh; }
+  .sender { position: fixed; left: 5vw; top: 6vh; color: rgba(255, 255, 255, .75); font-size: 3vh; font-weight: 700; letter-spacing: .08em; }
+</style>
+<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16324f"/><stop offset=".55" stop-color="#d9826b"/><stop offset="1" stop-color="#f6c98b"/>
+    </linearGradient>
+    <linearGradient id="see" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3a77c"/><stop offset="1" stop-color="#1d3a55"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#himmel)"/>
+  <circle cx="610" cy="265" r="46" fill="#ffe3ae"/>
+  <path d="M0 330 L120 215 L190 270 L300 150 L380 240 L470 185 L560 290 L660 200 L760 275 L860 190 L960 280 V400 H0Z" fill="#6f7f9a"/>
+  <path d="M300 150 L330 190 L312 186 L296 204 L282 180Z M860 190 L884 222 L866 218 L850 232 L842 214Z M120 215 L140 240 L124 238 L112 250 L104 236Z" fill="#f4f1ee"/>
+  <path d="M0 370 L90 300 L180 345 L290 270 L400 350 L520 290 L640 355 L770 300 L880 350 L960 320 V420 H0Z" fill="#3f5470"/>
+  <rect y="395" width="960" height="145" fill="url(#see)"/>
+  <rect x="560" y="398" width="100" height="6" fill="#ffe3ae" opacity=".7"/>
+  <rect x="580" y="414" width="60" height="4" fill="#ffe3ae" opacity=".45"/>
+  <path d="M0 540 V440 L30 380 L55 440 L80 360 L112 440 L140 395 L165 450 L200 470 L240 540Z" fill="#0f2233"/>
+  <path d="M960 540 V430 L930 365 L905 430 L880 385 L850 450 L815 475 L770 540Z" fill="#0f2233"/>
+</svg>
+<div class="sender">tv eins</div>
+<div class="bauchbinde"><b>NATUR</b><div>Die Alpen im Winter</div></div>
+</html>
