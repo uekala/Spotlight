@@ -51,6 +51,8 @@ class MainActivity : Activity() {
     private lateinit var groesseKnopf: Button
     private lateinit var deckkraftKnopf: Button
     private lateinit var autostart: CheckBox
+    private lateinit var einstellungen: View
+    private var assistent: AssistentAnsicht? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -172,19 +174,45 @@ class MainActivity : Activity() {
             text = "Nach dem Einschalten automatisch starten"; isChecked = prefs.autostart
         }.also { liste.addView(it) }
         knopf("Speichern") { speichernMitRueckmeldung(); layoutGeaendert() }
-        knopf("Einrichtungs-Assistent noch einmal") { startActivity(Intent(this, AssistentActivity::class.java)) }
+        knopf("Einrichtungs-Assistent noch einmal") { speichern(); assistentStarten() }
 
-        setContentView(ScrollView(this).apply { addView(liste) })
+        einstellungen = ScrollView(this).apply { addView(liste) }
+        setContentView(einstellungen)
         beschriften()
         // Dienst gleich starten: Die Steuerung aus Home Assistant geht dann schon nach dem ersten Öffnen.
         if (!OverlayService.laeuft) OverlayService.senden(this, OverlayService.ACTION_START)
-        // Neue Installation: erst der Assistent; zurück landet man hier in den Einstellungen.
-        if (prefs.assistentNoetig && savedInstanceState == null) startActivity(Intent(this, AssistentActivity::class.java))
+        // Neue Installation: erst der Assistent.
+        if (prefs.assistentNoetig) assistentStarten()
+    }
+
+    private fun assistentStarten() {
+        assistent = AssistentAnsicht(this, prefs) { zeigen ->
+            assistent = null
+            setContentView(einstellungen)
+            felderLaden() // Felder zeigen, was der Assistent gespeichert hat
+            if (zeigen) {
+                OverlayService.senden(this, "reload")
+                OverlayService.senden(this, "mode", Logik.BILD_IM_BILD)
+                moveTaskToBack(true) // zurück zur TV-App, Fenster bleibt
+            }
+        }.also { it.zeigen() }
+    }
+
+    @Deprecated("Activity.onBackPressed")
+    override fun onBackPressed() {
+        if (assistent?.zurueck() == true) return
+        @Suppress("DEPRECATION")
+        super.onBackPressed()
     }
 
     override fun onResume() {
         super.onResume()
         if (!::status.isInitialized) return
+        assistent?.let { it.fortsetzen(); return }
+        felderLaden()
+    }
+
+    private fun felderLaden() {
         // Größe und Deckkraft können inzwischen aus Home Assistant geändert worden sein.
         // Im Browser eingerichtete Werte übernehmen, sonst überschriebe „Fenster zeigen“ sie mit den alten.
         quellen.setText(prefs.quellenText)
