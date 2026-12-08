@@ -218,9 +218,10 @@ class MainActivity : Activity() {
 
         ueberschrift(steuern, "Fernbedienung fürs Fenster")
         val leer = { View(this) }
-        reihe(steuern, listOf(leer(), knopf("▲") { taste("hoch") }, leer()))
-        reihe(steuern, listOf(knopf("◀") { taste("links") }, knopf("OK") { taste("ok") }, knopf("▶") { taste("rechts") }))
-        reihe(steuern, listOf(knopf("↩ Zurück") { taste("zurück") }, knopf("▼") { taste("runter") }, knopf("⌫") { taste("löschen") }))
+        // Knöpfe, die nur ein Zeichen zeigen, bekommen für die Sprachausgabe einen Namen.
+        reihe(steuern, listOf(leer(), knopf("▲", "Nach oben") { taste("hoch") }, leer()))
+        reihe(steuern, listOf(knopf("◀", "Nach links") { taste("links") }, knopf("OK") { taste("ok") }, knopf("▶", "Nach rechts") { taste("rechts") }))
+        reihe(steuern, listOf(knopf("↩ Zurück", "Zurück") { taste("zurück") }, knopf("▼", "Nach unten") { taste("runter") }, knopf("⌫", "Zeichen löschen") { taste("löschen") }))
         val tippFeld = EditText(this).apply {
             hint = "Text ins Fenster tippen, z. B. Benutzername"
             setSingleLine()
@@ -232,12 +233,12 @@ class MainActivity : Activity() {
         hinweis(steuern, "Am besten im Vollbild: mit den Pfeilen ins Feld, Text tippen, mit OK bestätigen.")
 
         ueberschrift(steuern, "Video im Fenster")
-        reihe(steuern, HandyLogik.VIDEO.map { (wert, zeichen) -> knopf(zeichen) { befehl("video", wert) } })
-        reihe(steuern, HandyLogik.SPULEN.map { (wert, name) -> knopf(name) { befehl("video", wert) } })
+        reihe(steuern, HandyLogik.VIDEO.map { (wert, zeichen) -> knopf(zeichen, VORLESEN[wert]) { befehl("video", wert) } })
+        reihe(steuern, HandyLogik.SPULEN.map { (wert, name) -> knopf(name, VORLESEN[wert]) { befehl("video", wert) } })
         hinweis(steuern, "Vorheriges und Nächstes gehen bei YouTube-Playlists, Pause, Weiter und Spulen auch bei Jellyfin im Fenster.")
         lautstaerkeText = TextView(this).apply { setPadding(0, dp(8), 0, 0) }
         steuern.addView(lautstaerkeText)
-        reihe(steuern, HandyLogik.LAUTSTAERKE.map { (wert, name) -> knopf(name) { befehl("volume", wert) } })
+        reihe(steuern, HandyLogik.LAUTSTAERKE.map { (wert, name) -> knopf(name, VORLESEN[wert]) { befehl("volume", wert) } })
 
         ueberschrift(steuern, "Favoriten")
         favoritenReihe = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -473,8 +474,9 @@ class MainActivity : Activity() {
         spalte.addView(this)
     }
 
-    private fun knopf(text: String, aktion: () -> Unit): Button = Button(this).apply {
+    private fun knopf(text: String, vorlesen: String? = null, aktion: () -> Unit): Button = Button(this).apply {
         this.text = text
+        if (vorlesen != null) contentDescription = vorlesen
         isAllCaps = false
         // Eigener Hintergrund statt des Theme-Knopfs: der sah je nach Handy weiß aus, mit weißer Schrift.
         background = flaeche(KNOPF)
@@ -800,7 +802,14 @@ class MainActivity : Activity() {
 
     // ---------- Kleinkram ----------
 
-    private fun kurz(text: String) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
+    private var letzteMeldung: Toast? = null
+
+    /** Kurze Rückmeldung. Eine neue ersetzt die vorige, damit sich bei schnellem Tippen nichts staut. */
+    private fun kurz(text: String) {
+        letzteMeldung?.cancel()
+        val dauer = if (text.length > 40) Toast.LENGTH_LONG else Toast.LENGTH_SHORT
+        letzteMeldung = Toast.makeText(this, text, dauer).also { it.show() }
+    }
 
     private fun dp(n: Int): Int = (n * resources.displayMetrics.density).toInt()
 
@@ -811,6 +820,19 @@ class MainActivity : Activity() {
     }
 
     companion object {
+        /** Namen für Knöpfe, deren Aufschrift nur ein Zeichen ist; Schlüssel ist der Wert des Befehls. */
+        private val VORLESEN = mapOf(
+            "previous" to "Vorheriges Video",
+            "pause" to "Pause",
+            "play" to "Weiter abspielen",
+            "next" to "Nächstes Video",
+            "rewind" to "10 Sekunden zurück",
+            "forward" to "10 Sekunden vor",
+            "leiser" to "Leiser",
+            "stumm" to "Stumm schalten",
+            "lauter" to "Lauter",
+        )
+
         private val REITER = listOf("Steuern", "Mehr", "Einrichtung")
         private const val AKZENT = 0xFF41BDF5.toInt()
         private const val KNOPF = 0xFF4A4A50.toInt()
