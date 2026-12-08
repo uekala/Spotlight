@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.28.1
+
+- Handy-App: Knöpfe, die nur ein Zeichen zeigen (Pfeile, Löschen, Video, Lautstärke), haben für die Sprachausgabe einen Namen.
+- Handy-App: Eine neue Rückmeldung ersetzt die vorige. Bei schnellem Tippen stauen sich die Meldungen nicht mehr.
+
 ## 1.28.0
 
 - **Einrichtungs-Assistent**: Neue Installationen werden beim ersten Start in vier Schritten durch die Einrichtung geführt – Overlay-Erlaubnis, Quellen aus Vorlagen (YouTube, Home Assistant, Jellyfin, eigene Seite), Funktionen und ein Token für die Steuerung (wird auf Wunsch erzeugt, gut abtippbar). Am Ende ein QR-Code zur Einrichtungsseite am Handy. Wer Spotlight schon nutzt, sieht ihn nicht von selbst; in den Einstellungen startet er über „Einrichtungs-Assistent noch einmal“
