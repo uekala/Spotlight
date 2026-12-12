@@ -156,7 +156,12 @@ class HandyLogikTest {
         assertEquals("1.13.3", HandyLogik.handyUpdate("1.13.2", s))
         assertNull(HandyLogik.handyUpdate("1.13.3", s))
         assertEquals("1.13.1", HandyLogik.handyUpdate("1.10.2", ohne))
-        assertEquals("https://github.com/uekala/Spotlight/releases/download/v1.13.3/spotlight-handy-1.13.3.apk", HandyLogik.handyApk("1.13.3"))
+        assertEquals("https://github.com/uekala/spotlight/releases/download/v1.13.3/spotlight-handy-1.13.3.apk", HandyLogik.handyApk("1.13.3"))
+        assertEquals("https://github.com/uekala/spotlight/releases/download/v1.29.4/spotlight-handy-1.29.4.apk", HandyLogik.handyApk("1.29.4"))
+        assertEquals("https://github.com/uekala/spotlight/releases/download/mobile-v1.30.0/spotlight-handy-1.30.0.apk", HandyLogik.handyApk("1.30.0"))
+        assertEquals("https://github.com/uekala/spotlight/releases/download/mobile-v2.0.1/spotlight-handy-2.0.1.apk", HandyLogik.handyApk("2.0.1"))
+        assertEquals("1.30.0", HandyLogik.version("mobile-v1.30.0"))
+        assertTrue(HandyLogik.neuer("1.29.0", "mobile-v1.30.0"))
     }
 
     @Test

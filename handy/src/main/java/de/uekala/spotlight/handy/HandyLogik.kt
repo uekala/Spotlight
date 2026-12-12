@@ -245,11 +245,11 @@ object HandyLogik {
     fun host(basis: String?): String? = basis?.removePrefix("http://")?.substringBeforeLast(':')
 
     /** Repository mit den Releases (APKs für Stick und Handy). */
-    const val REPO = "uekala/Spotlight"
+    const val REPO = "uekala/spotlight"
 
-    /** Versionsnummer aus „v1.13.2“, „1.13.2“ oder „1.13.2-test“; sonst null. */
+    /** Versionsnummer aus „v1.13.2“, „mobile-v1.30.0“, „1.13.2“ oder „1.13.2-test“; sonst null. */
     fun version(text: String?): String? =
-        text?.trim()?.removePrefix("v")?.substringBefore('-')?.takeIf { Regex("""\d+(\.\d+){0,3}""").matches(it) }
+        text?.trim()?.removePrefix("mobile-")?.removePrefix("v")?.substringBefore('-')?.takeIf { Regex("""\d+(\.\d+){0,3}""").matches(it) }
 
     /** Ob [angeboten] neuer ist als [installiert], Zahl für Zahl („1.10.0“ > „1.9.2“). */
     fun neuer(installiert: String?, angeboten: String?): Boolean {
@@ -283,9 +283,16 @@ object HandyLogik {
     /** Was ein Tipp auf die Schnellkachel schickt: aus Bild im Bild wird aus, sonst Bild im Bild. */
     fun kachelZiel(s: Stand?): String = if (s != null && kachelAn(s)) AUS else BILD_IM_BILD
 
+    /** Erste Version, deren Release den Tag `mobile-vX.Y.Z` trägt (gemeinsames Release-Schema). */
+    const val MOBILE_TAG_AB = "1.30.0"
+
+    /** Release-Tag einer Version: bis 1.29.x `v…`, ab [MOBILE_TAG_AB] `mobile-v…`. */
+    fun releaseTag(version: String): String =
+        if (neuer(version, MOBILE_TAG_AB)) "v$version" else "mobile-v$version"
+
     /** Download-Adresse der Handy-App einer Version im GitHub-Release. */
     fun handyApk(version: String): String =
-        "https://github.com/$REPO/releases/download/v$version/spotlight-handy-$version.apk"
+        "https://github.com/$REPO/releases/download/${releaseTag(version)}/spotlight-handy-$version.apk"
 
     /** Reihenfolge zum Ausprobieren: zuerst die zuletzt erreichte Adresse, dann die übrigen; leere fallen weg. */
     fun reihenfolge(adressen: List<String?>, zuletzt: String?): List<String> {

@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.29.0
+
+- Updates verstehen jetzt auch Release-Tags der Form `mobile-vX.Y.Z` (Stick und Handy-App). Vorbereitung auf das gemeinsame Release-Schema aller eigenen Apps: Ab 1.30.0 heißen die Tags `mobile-vX.Y.Z`. Wer 1.29.0 installiert hat, bekommt danach weiter Updates
+- Releases entstehen über den gemeinsamen Workflow in `uekala/.github`: erst als Entwurf, veröffentlicht erst, wenn die APKs dranhängen. Neben der Stick-APK liegt eine `.sha256`
+- Repo-Adresse klein geschrieben (`uekala/spotlight`)
+
 ## 1.28.1
 
 - Handy-App: Knöpfe, die nur ein Zeichen zeigen (Pfeile, Löschen, Video, Lautstärke), haben für die Sprachausgabe einen Namen.
