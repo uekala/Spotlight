@@ -2,12 +2,12 @@ name: APK bauen
 
 # Push auf main und Pull Requests: Lint, Testversion (Paket de.uekala.bildfenster.test) als Artefakt
 # und eine Probe der Release-Signatur mit Wegwerf-Schlüsseln.
-# Release (Tag vX.Y.Z oder „Run workflow“ mit „Release anlegen“ auf main): zusätzlich signierte
+# Release (Tag mobile-vX.Y.Z oder „Run workflow“ mit „Release anlegen“ auf main): zusätzlich signierte
 # Release-APK und GitHub-Release (für Obtainium).
 on:
   push:
     branches: [main]
-    tags: ['v*']
+    tags: ['mobile-v*']
     paths-ignore:
       - '**.md'
   pull_request:
@@ -29,7 +29,7 @@ jobs:
     env:
       # versionCode steigt mit jedem Lauf dieses Workflows (letzte Version vor dem Umbau: 2).
       VERSION_CODE: ${{ github.run_number }}
-      RELEASE: ${{ (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release && github.ref == 'refs/heads/main')) }}
+      RELEASE: ${{ (startsWith(github.ref, 'refs/tags/mobile-v') || (github.event_name == 'workflow_dispatch' && inputs.release && github.ref == 'refs/heads/main')) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -48,12 +48,17 @@ jobs:
             echo "::error::appVersion in gradle.properties fehlt oder ist keine Version X.Y.Z"
             exit 1
           fi
-          if [[ "$GITHUB_REF" == refs/tags/* && "$GITHUB_REF_NAME" != "v$VERSION" ]]; then
+          if [[ "$GITHUB_REF" == refs/tags/* && "$GITHUB_REF_NAME" != "mobile-v$VERSION" ]]; then
             echo "::error::Tag $GITHUB_REF_NAME passt nicht zu appVersion $VERSION"
             exit 1
           fi
-          if [[ "$RELEASE" == "true" && "$GITHUB_REF" != refs/tags/* ]] && git ls-remote --exit-code --tags origin "v$VERSION" > /dev/null; then
-            echo "::error::Release v$VERSION gibt es schon – für ein neues Release appVersion erhöhen und CHANGELOG ergänzen"
+          if [[ "$RELEASE" == "true" && "$GITHUB_REF" != refs/tags/* ]] && git ls-remote --exit-code --tags origin "mobile-v$VERSION" > /dev/null; then
+            echo "::error::Release mobile-v$VERSION gibt es schon – für ein neues Release appVersion erhöhen und CHANGELOG ergänzen"
+            exit 1
+          fi
+          # Updater bis 1.28 verstehen nur v-Tags; mobile-v erst ab 1.30.0 (HandyLogik.MOBILE_TAG_AB).
+          if [ "$(printf '%s\n' 1.30.0 "$VERSION" | sort -V | head -1)" != "1.30.0" ]; then
+            echo "::error::Tags mobile-vX.Y.Z gibt es erst ab 1.30.0 – appVersion $VERSION ist kleiner"
             exit 1
           fi
           bash tools/changelog-abschnitt.sh CHANGELOG.md "$VERSION" > /dev/null
@@ -120,7 +125,7 @@ jobs:
   # Abbild der Browser-Fassung (browser/) mit derselben Versionsnummer nach ghcr.io
   browser-abbild:
     needs: apk
-    if: (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release && github.ref == 'refs/heads/main'))
+    if: (startsWith(github.ref, 'refs/tags/mobile-v') || (github.event_name == 'workflow_dispatch' && inputs.release && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -147,7 +152,7 @@ jobs:
 
   release:
     needs: apk
-    if: (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release && github.ref == 'refs/heads/main'))
+    if: (startsWith(github.ref, 'refs/tags/mobile-v') || (github.event_name == 'workflow_dispatch' && inputs.release && github.ref == 'refs/heads/main'))
     # Gemeinsamer Workflow (Release-Schema): Entwurf → APK anhängen und prüfen → veröffentlichen.
     # Bei „Run workflow“ entsteht der Tag beim Veröffentlichen auf genau dem gebauten Commit.
     permissions:
@@ -156,7 +161,7 @@ jobs:
     with:
       app: spotlight
       title: Spotlight
-      tag: v${{ needs.apk.outputs.version }}
+      tag: mobile-v${{ needs.apk.outputs.version }}
       artifact: release-apk
       apk: spotlight-${{ needs.apk.outputs.version }}.apk
       extra-files: |
