@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.30.0
+
+- Releases tragen jetzt den Tag `mobile-vX.Y.Z` (gemeinsames Release-Schema aller eigenen Apps). Sticks und Handy-Apps ab 1.29.0 finden die Updates wie bisher. Ältere Versionen erst von Hand auf 1.29.x bringen
+
 ## 1.29.0
 
 - Updates verstehen jetzt auch Release-Tags der Form `mobile-vX.Y.Z` (Stick und Handy-App). Vorbereitung auf das gemeinsame Release-Schema aller eigenen Apps: Ab 1.30.0 heißen die Tags `mobile-vX.Y.Z`. Wer 1.29.0 installiert hat, bekommt danach weiter Updates

@@ -122,14 +122,16 @@ Beide nutzen denselben Steuer-Port, deshalb nicht gleichzeitig laufen lassen.
 
 Ein **Release** entsteht gezielt: `appVersion` in `gradle.properties` erhöhen, Abschnitt im
 `CHANGELOG.md` ergänzen, auf `main` bringen und dann **Actions → APK bauen → Run workflow** mit
-„Release anlegen“ starten (Branch `main`). Ein gepushter Tag `vX.Y.Z` geht auch. Die CI signiert beide
+„Release anlegen“ starten (Branch `main`). Ein gepushter Tag `mobile-vX.Y.Z` geht auch. Die CI signiert beide
 APKs (`spotlight-X.Y.Z.apk` für den Stick, `spotlight-handy-X.Y.Z.apk` fürs Handy) mit dem dauerhaften
 Schlüssel und hängt sie an das GitHub-Release. Der Stick holt sie sich dann selbst (siehe [Updates](#updates)).
 
 Das Release legt der gemeinsame Workflow `uekala/.github` (`apk-release.yml`) an: erst als Entwurf,
 dann APKs anhängen und prüfen, dann veröffentlichen. Neben jeder Stick-APK liegt eine `.sha256`.
-**Tag-Umstellung:** Bis 1.29.x heißen die Tags `vX.Y.Z`, ab 1.30.0 nach dem gemeinsamen Schema
-`mobile-vX.Y.Z`. Ab 1.29.0 versteht der eingebaute Updater (Stick und Handy) beide Formen.
+**Tags:** Ab 1.30.0 heißen die Tags nach dem gemeinsamen Schema `mobile-vX.Y.Z` (vorher `vX.Y.Z`).
+Der eingebaute Updater versteht das ab 1.29.0. Ein Stick mit älterer Version erst auf 1.29.x bringen
+(Release `v1.29.0` von Hand installieren), danach geht es wieder von selbst. Das Browser-Abbild
+`ghcr.io/uekala/spotlight-browser` bekommt dieselbe Versionsnummer.
 
 Jeder Pull Request läuft außerdem einmal im Android-Emulator (**Probelauf im Emulator**,
 `tools/probelauf.sh`): Die Testversion wird installiert, über HTTP gesteuert wie aus Home Assistant
