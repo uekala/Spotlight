@@ -99,7 +99,7 @@ object Einrichtung {
     private val FAVICON = "data:image/svg+xml," + LOGO.replace("#", "%23").replace("<", "%3C").replace(">", "%3E").replace("\"", "'")
 
     /** Wo es die Handy-App gibt. */
-    const val HANDY_APP = "https://github.com/uekala/Spotlight/releases/latest"
+    const val HANDY_APP = "https://github.com/uekala/spotlight/releases/latest"
 
     fun adresse(token: String, meldung: String? = null, fehler: String? = null): String {
         val teile = mutableListOf<String>()

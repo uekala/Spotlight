@@ -452,6 +452,8 @@ class LogikTest {
     fun updateVersionen() {
         assertEquals("1.12.1", Logik.tagVersion("v1.12.1"))
         assertEquals("1.12.1", Logik.tagVersion("1.12.1"))
+        assertEquals("1.30.0", Logik.tagVersion("mobile-v1.30.0"))
+        assertTrue(Logik.neuer("1.29.0", "mobile-v1.30.0"))
         assertNull(Logik.tagVersion("neu"))
         assertNull(Logik.tagVersion(null))
         assertTrue(Logik.neuer("1.9.2", "1.10.0"))

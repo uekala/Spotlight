@@ -781,11 +781,14 @@ if(weiter(k)){e.preventDefault();e.stopPropagation();}},false);
     }
 
     /** Woher Updates kommen (GitHub-Releases). */
-    const val UPDATE_REPO = "uekala/Spotlight"
+    const val UPDATE_REPO = "uekala/spotlight"
 
-    /** „v1.12.1“ → „1.12.1“; null, wenn es keine Versionsnummer ist. */
+    /**
+     * „v1.12.1“ oder „mobile-v1.30.0“ → Versionsnummer; null, wenn es keine ist.
+     * Ab 1.30.0 tragen die App-Releases das gemeinsame Schema `mobile-vX.Y.Z`.
+     */
     fun tagVersion(tag: String?): String? =
-        tag?.trim()?.removePrefix("v")?.takeIf { Regex("""\d+(\.\d+){0,3}""").matches(it) }
+        tag?.trim()?.removePrefix("mobile-")?.removePrefix("v")?.takeIf { Regex("""\d+(\.\d+){0,3}""").matches(it) }
 
     /** Ob [angeboten] neuer ist als [installiert] (Zahl für Zahl verglichen, „1.10.0“ > „1.9.2“). */
     fun neuer(installiert: String?, angeboten: String?): Boolean {
